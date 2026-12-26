@@ -1,0 +1,21 @@
+# 每个投稿都先过一遍检查。只读权限，也不运行插件里的代码。
+name: check
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # 检查用的程序来自主分支，投稿改不了它。
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.pull_request.base.sha }}", path: base }
+      - uses: actions/checkout@v4
+        with: { path: new, persist-credentials: false }
+      - name: Only packages are handed in
+        run: |
+          if diff -rq --exclude=.git --exclude=packages --exclude=index.json base new; then echo ok; else echo "这次改动不只是插件包，请由维护者单独看"; fi
+      - run: |
+          rm -rf base/packages && cp -r new/packages base/packages
+          python3 base/tools/market.py check
