@@ -3,7 +3,7 @@ name: index
 on:
   push:
     branches: [main]
-    paths: ["packages/**", "market.json", "tools/**"]
+    paths: ["packages/**", "market.json", "tools/**", "update.json"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,3 +22,19 @@ jobs:
           git add index.json
           git commit -m "更新插件列表"
           git push
+      # 镜像站会把旧列表留半天左右。让它现在就重新拿一份，播放器才能马上查到更新。
+      - name: 刷新镜像站
+        run: |
+          old=0
+          for try in 1 2 3 4 5 6; do
+            old=0
+            for f in index.json update.json; do
+              curl -fsS --max-time 30 -o /dev/null "https://purge.jsdelivr.net/gh/$GITHUB_REPOSITORY@main/$f" || true
+            done
+            sleep 10
+            for f in index.json update.json; do
+              curl -fsSL --max-time 30 "https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@main/$f" | cmp -s - "$f" || { old=1; echo "第 $try 次：$f 还是旧的"; }
+            done
+            [ $old = 0 ] && echo "镜像站已是最新" && exit 0
+          done
+          echo "::warning::镜像站还没有更新，最多半天后会自己更新"
