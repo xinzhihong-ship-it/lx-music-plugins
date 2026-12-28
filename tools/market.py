@@ -7,7 +7,7 @@
   python tools/market.py pack 清单.plugin.json [别的文件…]   把插件文件夹里的插件打包进 packages/
   python tools/market.py official http://127.0.0.1:端口   从正在运行的播放器生成 official/，请用全新的数据目录启动
 """
-import datetime, hashlib, io, json, pathlib, re, subprocess, sys, urllib.parse, urllib.request, zipfile, zlib
+import datetime, hashlib, io, json, pathlib, re, subprocess, sys, time, urllib.parse, urllib.request, zipfile, zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PACKAGES = ROOT / "packages"
@@ -224,7 +224,16 @@ def main():
         for item in good:
             if item["id"] not in latest or version(item["version"]) > version(latest[item["id"]]["version"]):
                 latest[item["id"]] = item
-        index = {"format": 1, **market, "plugins": sorted(latest.values(), key=lambda i: (i["updated"], i["id"]), reverse=True)}
+        plugins = sorted(latest.values(), key=lambda i: (i["updated"], i["id"]), reverse=True)
+        # 播放器同时问几条线路，用 made 认出最新的一份。内容没变就不改它。
+        try:
+            before = json.loads((ROOT / "index.json").read_text("utf-8"))
+        except (OSError, ValueError):
+            before = {}
+        made = before.pop("made", 0)
+        if not made or before != {"format": 1, **market, "plugins": plugins}:
+            made = max(int(time.time()), made + 1)
+        index = {"format": 1, **market, "made": made, "plugins": plugins}
         (ROOT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
         print(f"index.json：{len(latest)} 个插件")
     return 1 if bad else 0
