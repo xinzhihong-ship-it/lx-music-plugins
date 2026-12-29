@@ -1,0 +1,19 @@
+{
+ "user.integration.hongguo-open-player": {
+  "files": {
+   "bc9a04041f6f2fb036fa6820f6d06acf6fc47c519de246a770c757c12eacaf20.lxplugin": 0
+  },
+  "days": {
+   "20816": 0
+  },
+  "since": 20816
+ },
+ "": {
+  "replaced": {
+   "packages/hongguo-open-player-2.1.13.lxplugin": 20816,
+   "packages/hongguo-open-player-2.1.18.lxplugin": 20816,
+   "packages/hongguo-open-player-2.1.21.lxplugin": 20816,
+   "packages/hongguo-open-player-2.1.22.lxplugin": 20816
+  }
+ }
+}

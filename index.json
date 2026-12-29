@@ -11,7 +11,7 @@
    "author": "hongguo-lx-bridge",
    "description": "红果短剧：用 LX 自己的页面浏览剧场、搜索、剧星榜与片库；视频画面在 LX 内边下边播，支持自动下一集、真实画质切换与原位续播，进度和设置只存在 LX。纯脚本，无程序、无本机服务、不跳浏览器。",
    "group": "integration",
-   "file": "packages/hongguo-open-player-2.1.25.lxplugin",
+   "file": "https://github.com/xinzhihong-ship-it/lx-music-plugins/releases/download/market-packages/bc9a04041f6f2fb036fa6820f6d06acf6fc47c519de246a770c757c12eacaf20.lxplugin",
    "sha256": "bc9a04041f6f2fb036fa6820f6d06acf6fc47c519de246a770c757c12eacaf20",
    "size": 77999,
    "updated": "2026-12-29",
@@ -25,7 +25,9 @@
     "*.qznovelvod.com"
    ],
    "programs": [],
-   "player": "0.1.0"
+   "player": "0.1.0",
+   "downloads": 0,
+   "downloads_7d": 0
   }
  ]
 }
