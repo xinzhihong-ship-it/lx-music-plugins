@@ -2,10 +2,10 @@
  "user.integration.hongguo-open-player": {
   "files": {
    "bc9a04041f6f2fb036fa6820f6d06acf6fc47c519de246a770c757c12eacaf20.lxplugin": 13,
-   "e596ff3bca8699c51ec2d3fe7a6d043b031afede79f2201c217ef87f93ccfc83.lxplugin": 0
+   "e596ff3bca8699c51ec2d3fe7a6d043b031afede79f2201c217ef87f93ccfc83.lxplugin": 1
   },
   "days": {
-   "20816": 13
+   "20816": 14
   },
   "since": 20816
  },
