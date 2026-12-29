@@ -1,7 +1,8 @@
 {
  "user.integration.hongguo-open-player": {
   "files": {
-   "bc9a04041f6f2fb036fa6820f6d06acf6fc47c519de246a770c757c12eacaf20.lxplugin": 13
+   "bc9a04041f6f2fb036fa6820f6d06acf6fc47c519de246a770c757c12eacaf20.lxplugin": 13,
+   "e596ff3bca8699c51ec2d3fe7a6d043b031afede79f2201c217ef87f93ccfc83.lxplugin": 0
   },
   "days": {
    "20816": 13
@@ -13,7 +14,9 @@
    "packages/hongguo-open-player-2.1.13.lxplugin": 20816,
    "packages/hongguo-open-player-2.1.18.lxplugin": 20816,
    "packages/hongguo-open-player-2.1.21.lxplugin": 20816,
-   "packages/hongguo-open-player-2.1.22.lxplugin": 20816
+   "packages/hongguo-open-player-2.1.22.lxplugin": 20816,
+   "bc9a04041f6f2fb036fa6820f6d06acf6fc47c519de246a770c757c12eacaf20.lxplugin": 20816,
+   "packages/hongguo-open-player-2.1.25.lxplugin": 20816
   }
  }
 }
