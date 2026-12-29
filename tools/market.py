@@ -208,6 +208,25 @@ def official(player):
     return 0
 
 
+def add_downloads(latest, stats):
+    """Only the market operator can supply counters, never the package manifest."""
+    if not isinstance(stats, dict):
+        raise Bad("download_stats 应按插件 id 填写")
+    for plugin, counts in stats.items():
+        if not isinstance(counts, dict):
+            raise Bad(f"{plugin} 的下载统计格式不正确")
+        for key in ("downloads", "downloads_7d"):
+            if key not in counts:
+                continue
+            value = counts[key]
+            if type(value) is not int or not 0 <= value <= 2**53 - 1:
+                raise Bad(f"{plugin} 的 {key} 必须是非负安全整数")
+            if plugin in latest:
+                latest[plugin][key] = value
+        if "downloads" in counts and counts.get("downloads_7d", 0) > counts["downloads"]:
+            raise Bad(f"{plugin} 的近七天下载量超过累计下载量")
+
+
 def main():
     what, args = (sys.argv[1:2] or [""])[0], sys.argv[2:]
     if what == "pack" and args:
@@ -224,6 +243,11 @@ def main():
         for item in good:
             if item["id"] not in latest or version(item["version"]) > version(latest[item["id"]]["version"]):
                 latest[item["id"]] = item
+        try:
+            add_downloads(latest, market.pop("download_stats", {}))
+        except Bad as e:
+            print(e, file=sys.stderr)
+            return 1
         plugins = sorted(latest.values(), key=lambda i: (i["updated"], i["id"]), reverse=True)
         # 播放器同时问几条线路，用 made 认出最新的一份。内容没变就不改它。
         try:

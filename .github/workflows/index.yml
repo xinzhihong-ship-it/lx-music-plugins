@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths: ["packages/**", "market.json", "tools/**", "update.json"]
   workflow_dispatch:
+  # 每天看一次下载次数。
+  schedule:
+    - cron: "37 19 * * *"
 permissions:
   contents: write
 concurrency: index
@@ -14,12 +17,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
+      - run: python3 -B tools/test_downloads.py
       - run: python3 tools/market.py build
+      # 所有版本加起来的下载次数。被新版本代替的旧包过一天删掉，次数留着。
+      # 没有成功时列表照样更新，只是这一次没有次数。仓库变量 MARKET_DOWNLOADS=off 可以关掉。
+      - name: 统计下载次数
+        if: vars.MARKET_DOWNLOADS != 'off'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/downloads.py
       - run: |
-          git diff --quiet -- index.json && git ls-files --error-unmatch index.json && exit 0
+          git add -A index.json packages
+          if [ -f download-history.json ]; then git add download-history.json; fi
+          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.json
           git commit -m "更新插件列表"
           git push
       # 镜像站会把旧列表留半天左右。让它现在就重新拿一份，播放器才能马上查到更新。
