@@ -125,6 +125,7 @@ class Counts(unittest.TestCase):
         self.assertEqual(settled({"made": 9, "plugins": [1]}, old)["made"], 5)
         self.assertEqual(settled({"made": 9, "plugins": [2]}, old)["made"], 9)
         self.assertEqual(settled({"made": 9, "plugins": [2]}, {})["made"], 9)
+        self.assertGreater(settled({"made": 5, "plugins": [2]}, old)["made"], 5)
 
 
 if __name__ == "__main__":

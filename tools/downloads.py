@@ -127,8 +127,11 @@ def sync(items, history, day, repo, api=request, root=ROOT):
 def settled(catalog, before):
     """The time in the list only moves when something in it did, so that nothing is handed in every day."""
     same = lambda c: {k: v for k, v in c.items() if k != "made"}
-    if same(catalog) == same(before) and before.get("made"):
-        catalog["made"] = before["made"]
+    last = before.get("made", 0)
+    if last and same(catalog) == same(before):
+        catalog["made"] = last
+    elif catalog.get("made", 0) <= last:  # market.py saw no change, but the counts did.
+        catalog["made"] = max(int(time.time()), last + 1)
     return catalog
 
 
