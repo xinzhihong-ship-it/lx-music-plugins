@@ -2,20 +2,20 @@
  "format": 1,
  "name": "插件市场",
  "submit": "https://github.com/xinzhihong-ship-it/lx-music-plugins/upload/main/packages",
- "made": 1798592226,
+ "made": 1798621850,
  "plugins": [
   {
    "id": "user.integration.hongguo-open-player",
    "name": "红果短剧",
-   "version": "2.1.34",
+   "version": "2.1.35",
    "author": "hongguo-lx-bridge",
    "description": "红果短剧：用 LX 自己的页面浏览剧场、搜索、剧星榜与片库；可直接播放的未加密 MP4/HLS 会自动使用系统原生播放器，旧版 iOS 也能播放，加密分片沿用 MediaSource 边下边播，支持自动下一集、真实画质切换与原位续播。纯脚本，无程序、无本机服务、不跳浏览器。",
    "group": "integration",
-   "file": "https://github.com/xinzhihong-ship-it/lx-music-plugins/releases/download/market-packages/e596ff3bca8699c51ec2d3fe7a6d043b031afede79f2201c217ef87f93ccfc83.lxplugin",
-   "sha256": "e596ff3bca8699c51ec2d3fe7a6d043b031afede79f2201c217ef87f93ccfc83",
-   "size": 89309,
+   "file": "https://github.com/xinzhihong-ship-it/lx-music-plugins/releases/download/market-packages/f9d6f0c8edab3518e23831405eb5fec247b5751acf21b62d8593a02c342d4737.lxplugin",
+   "sha256": "f9d6f0c8edab3518e23831405eb5fec247b5751acf21b62d8593a02c342d4737",
+   "size": 89302,
    "updated": "2026-12-30",
-   "news": "2.1.34 并行加载剧集信息，修复快速换剧串集、切画质和重试丢进度，减少读取时的内存占用，优化小屏拖动与重试。",
+   "news": "2.1.35 提前缓存可直放的下一集，手动和自动切集共用缓存，减少切集等待与黑屏。",
    "homepage": "https://github.com/zfdang/hongguo-open-player",
    "license": "AGPL-3.0-only",
    "hosts": [
@@ -26,8 +26,8 @@
    ],
    "programs": [],
    "player": "0.1.0",
-   "downloads": 16,
-   "downloads_7d": 16
+   "downloads": 19,
+   "downloads_7d": 19
   }
  ]
 }
