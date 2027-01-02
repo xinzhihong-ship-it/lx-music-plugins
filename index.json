@@ -2,7 +2,7 @@
  "format": 1,
  "name": "插件市场",
  "submit": "https://github.com/xinzhihong-ship-it/lx-music-plugins/upload/main/packages",
- "made": 1798734931,
+ "made": 1798880342,
  "plugins": [
   {
    "id": "user.integration.hongguo-open-player",
@@ -26,8 +26,8 @@
    ],
    "programs": [],
    "player": "0.1.0",
-   "downloads": 27,
-   "downloads_7d": 27
+   "downloads": 28,
+   "downloads_7d": 28
   }
  ]
 }
