@@ -4,7 +4,8 @@
    "bc9a04041f6f2fb036fa6820f6d06acf6fc47c519de246a770c757c12eacaf20.lxplugin": 13,
    "e596ff3bca8699c51ec2d3fe7a6d043b031afede79f2201c217ef87f93ccfc83.lxplugin": 6,
    "f9d6f0c8edab3518e23831405eb5fec247b5751acf21b62d8593a02c342d4737.lxplugin": 4,
-   "23f432096fbb26304e48d9f21b362248aa3e5df1cd7cdce8dabfa8e08844d197.lxplugin": 5
+   "23f432096fbb26304e48d9f21b362248aa3e5df1cd7cdce8dabfa8e08844d197.lxplugin": 5,
+   "7cf0a0319a430a3cb9001b43171037a5d73317f8a3d7a1bdd5aa450a49a50dec.lxplugin": 0
   },
   "days": {
    "20816": 14,
@@ -16,6 +17,9 @@
   "since": 20816
  },
  "": {
-  "replaced": {}
+  "replaced": {
+   "23f432096fbb26304e48d9f21b362248aa3e5df1cd7cdce8dabfa8e08844d197.lxplugin": 20820,
+   "packages/hongguo-open-player-2.1.36.lxplugin": 20820
+  }
  }
 }
